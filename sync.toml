@@ -1,0 +1,21 @@
+# Where this calendar's events could come from. Today no public page publishes ORG's calendar: Tripp's is shared
+# privately, so it is not a source, and the events in events/ were written from orgspirituality.org/community by hand.
+#
+# When Tripp publishes his calendar (Apple: Calendar > the calendar's sharing > Public Calendar, which gives a
+# webcal:// address; or a public Google calendar like PIR's) and links it from a public page such as
+# orgspirituality.org/community, take the # off the lines below and fill in the calendar's own name. Then:
+#   python3 -I scripts/sync.py            shows what changed, as a diff of event files
+#   python3 -I scripts/sync.py --write    writes it; then check, look, and commit
+# The script finds the calendar's address on the page each time, so no feed address is written here.
+
+# [[source]]
+# name = "org-calendar"
+# page = "https://orgspirituality.org/community"
+# calendar = "ORG"                    # the calendar's own name, as it is published
+# uid_prefix = "org"
+# style = "plain"
+# where = "city"                      # online, or the city; never a street address
+# where_default = "online"
+# more_url = "https://orgspirituality.org/community"
+# summary = "One of ORG's gatherings. How to join is on orgspirituality.org/community."
+# tags = []
