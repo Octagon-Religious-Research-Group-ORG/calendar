@@ -91,10 +91,7 @@
 .org-band { position: relative; display: flex; justify-content: center; padding: 1.6rem 1rem 0; }
 .org-band::before { content: ""; position: absolute; left: 0; right: 0; top: calc(1.6rem + clamp(36px, 7vw, 60px)); height: 3px;
   background: var(--octagon); opacity: 0.75; }
-.org-mark { position: relative; width: clamp(72px, 14vw, 120px); height: auto; }
-.org-mark .frame { stroke: var(--frame); }
-.org-mark .halo { stroke: var(--halo); opacity: 0.7; }
-.org-mark .spin { transform-box: view-box; transform-origin: 150px 150px; animation: org-turn 60s linear infinite; }
+.org-mark { position: relative; width: clamp(72px, 14vw, 120px); height: auto; display: block; }
 
 /* ── The old site's voice ──────────────────────────────────────────────────────────────────────────── */
 .cal-intro { text-align: center; padding-top: 1rem; }
@@ -110,5 +107,5 @@
 :root[data-theme="prism"] .cal-day, :root[data-theme="stone"] .cal-day { color: var(--accent); }
 
 /* Still, when asked: by the system or by the kit's motion control. */
-@media (prefers-reduced-motion: reduce) { .org-tile-home img, .org-mark .spin { animation: none; } }
-:root[data-motion="still"] .org-tile-home img, :root[data-motion="still"] .org-mark .spin { animation: none; }
+@media (prefers-reduced-motion: reduce) { .org-tile-home img { animation: none; } }
+:root[data-motion="still"] .org-tile-home img { animation: none; }
