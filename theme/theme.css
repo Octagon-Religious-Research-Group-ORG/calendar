@@ -1,30 +1,22 @@
-/* ORG's calendar: the first page that blends ORG's old site with the newer ideas (a "tease", kept restrained).
+/* ORG's calendar, the blend: a piece ORG can enjoy, still a working calendar.
 
-   From orgspirituality.org (its community page, read Dec 17, 2026): the near-black ink (#0b0d12), the cream text
-   and headings, thin capitals with wide letter-spacing for the title, hairline cream rules, the community page's
-   sage accent (#78aea2) as a soft glow from the top, and its gold (#f1d78a) for links.
-   From ORG's porch on GitHub (the newer look): the octagon's eight colours as one thin band under the bar, the
-   porch's top bar with ORG's mark, and its Prism Light for the light scheme, here with ORG's emerald
-   (my-template TONES.md: 059669, 064e3b, 047857, d1fae5) in place of violet.
-   No web fonts are loaded: the stacks name the old site's and the porch's faces first, for a visitor who has them. */
+   On top, orgspirituality.org's own blotter-art bar: its nine pieces of art (PROVENANCE.md), one perforated sheet of
+   squares with the rainbow turning at its heart, as the site draws it today.
+   Below it, ORG's porch on GitHub: its arrival kit's bar, menu and search, and Renan's three lights (Night
+   Sanctuary, Prism Light, Stone & Lapis), whose tokens the kit sets from /arrival/org.css.
+   Then ORG's octagon over a line of its eight colours (the porch's mark, and the dApp preview's), and the old site's
+   voice for the title: thin capitals with wide tracking, the community page's sage, its gold.
+   The colours below are only what the page wears if the kit is missing (a local preview): the old site's ink. */
 :root {
-  --tone-primary: #059669;
-  --tone-deep: #064e3b;
-  --tone-mid: #047857;
-  --tone-tint: #d1fae5;
   --org-sage: #78aea2;
   --org-gold: #d4a24a;
-  --cal-radius: 2px;
-  --font-heading: "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif;
-  --font-body: Manrope, "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --org-cream: #ece2c4;
+  --octagon: linear-gradient(90deg, #5a43f0 0 12.5%, #9a4dff 12.5% 25%, #d04ce8 25% 37.5%, #e65aa8 37.5% 50%,
+    #f29a3a 50% 62.5%, #e4d548 62.5% 75%, #6fd84a 75% 87.5%, #3ccfe0 87.5% 100%);
+  --cal-radius: 3px;
   --cal-h1-weight: 200;
   --cal-h1-tracking: 0.08em;
   --cal-h1-case: uppercase;
-  --octagon: linear-gradient(90deg, #5a43f0 0 12.5%, #9a4dff 12.5% 25%, #d04ce8 25% 37.5%, #e65aa8 37.5% 50%,
-    #f29a3a 50% 62.5%, #e4d548 62.5% 75%, #6fd84a 75% 87.5%, #3ccfe0 87.5% 100%);
-}
-/* Night: the old site. */
-:root {
   color-scheme: dark;
   --background: #0b0d12;
   --foreground: #d8ceb0;
@@ -36,61 +28,87 @@
   --accent: #f1d78a;
   --accent-strong: #ffffff;
   --on-accent: #0b0d12;
-  --glow: color-mix(in srgb, var(--org-sage) 16%, transparent);
-}
-/* Light: the porch's Prism Light, in ORG's emerald. */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --background: #f5f3fa;
-  --foreground: #221d33;
-  --heading: #1b1830;
-  --muted: #5e566e;
-  --surface: #ffffff;
-  --surface-muted: #ecf3ef;
-  --border: #dcd5ea;
-  --accent: #047857;
-  --accent-strong: #064e3b;
-  --on-accent: #ffffff;
-  --glow: color-mix(in srgb, var(--tone-primary) 10%, transparent);
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-    --background: #f5f3fa;
-    --foreground: #221d33;
-    --heading: #1b1830;
-    --muted: #5e566e;
-    --surface: #ffffff;
-    --surface-muted: #ecf3ef;
-    --border: #dcd5ea;
-    --accent: #047857;
-    --accent-strong: #064e3b;
-    --on-accent: #ffffff;
-    --glow: color-mix(in srgb, var(--tone-primary) 10%, transparent);
-  }
+  --frame: #fff8e8;
+  --halo: #c9a4ff;
+  --font-heading: "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif;
 }
 
-body.cal-body { background: radial-gradient(70% 420px at 50% 0, var(--glow), transparent 70%) no-repeat, var(--background); }
+/* ── The blotter sheet ─────────────────────────────────────────────────────────────────────────────── */
+.org-blotter { background: #0b0d12; padding: 0.55rem clamp(0.5rem, 3vw, 2rem); }
+.org-sheet { list-style: none; margin: 0 auto; padding: 0; max-width: 1180px; display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr)); position: relative; }
+.org-tile a { display: block; position: relative; aspect-ratio: 1; overflow: hidden; background: rgba(11, 13, 18, 0.74);
+  color: var(--org-cream); text-decoration: none; }
+.org-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; transition: opacity 0.3s; }
+.org-tile a:hover img, .org-tile a:focus-visible img { opacity: 0.85; }
+.org-tile a:focus-visible { outline: 3px solid var(--org-gold); outline-offset: -3px; }
+.org-tile span { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0.9rem 0 0.4rem; text-align: center;
+  font: 700 clamp(7px, calc(1vw - 1px), 11px)/1 system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+  background: linear-gradient(to top, rgba(11, 13, 18, 0.72), transparent); }
+.org-tile-home img { opacity: 0.95; animation: org-turn 28s linear infinite; }
+.org-tile-home span { color: var(--org-gold); }
+/* The perforations: tear lines between the squares and round the sheet, and three small tabs across each square. */
+.org-sheet::before, .org-sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.org-sheet::before {
+  background:
+    linear-gradient(rgba(236, 226, 196, 0.9), rgba(236, 226, 196, 0.9)) right / 2px 100% no-repeat,
+    repeating-linear-gradient(to right, rgba(236, 226, 196, 0.9) 0 2px, transparent 2px calc(100% / 9)),
+    repeating-linear-gradient(to right, rgba(255, 250, 235, 0.45) 0 1px, transparent 1px calc(100% / 27));
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 5px, transparent 5px 8px);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 5px, transparent 5px 8px);
+}
+.org-sheet::after {
+  background:
+    linear-gradient(rgba(236, 226, 196, 0.9), rgba(236, 226, 196, 0.9)) top / 100% 2px no-repeat,
+    linear-gradient(rgba(236, 226, 196, 0.9), rgba(236, 226, 196, 0.9)) bottom / 100% 2px no-repeat,
+    repeating-linear-gradient(to bottom, rgba(255, 250, 235, 0.45) 0 1px, transparent 1px calc(100% / 3));
+  -webkit-mask-image: repeating-linear-gradient(to right, #000 0 5px, transparent 5px 8px);
+  mask-image: repeating-linear-gradient(to right, #000 0 5px, transparent 5px 8px);
+}
+@keyframes org-turn { to { transform: rotate(360deg); } }
+/* On a phone the sheet stays one row; the squares keep their art and their names stay for a screen reader. */
+@media (max-width: 40rem) {
+  .org-blotter { padding: 0.4rem 0.4rem; }
+  .org-tile span { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 
-/* The porch's bar, with the octagon's band beneath it. */
-.cal-top { background: var(--surface); position: relative; }
-.cal-top::after { content: ""; display: block; height: 3px; background: var(--octagon); opacity: 0.85; }
-.cal-top-in { max-width: 68rem; margin: 0 auto; padding: 0.55rem clamp(1rem, 4vw, 2.5rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 1.4rem; }
-.cal-brand { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-heading); font-size: 1.3rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--heading); text-decoration: none; min-height: 2.75rem; }
-.cal-body a.cal-brand { color: var(--heading); }
+/* ── ORG's porch bar (the kit) ─────────────────────────────────────────────────────────────────────── */
+.cal-kit-top { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--background) 88%, transparent);
+  backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.cal-kit-top .cal-top-in { max-width: 68rem; margin: 0 auto; padding: 0.4rem clamp(1rem, 4vw, 2.5rem); display: flex;
+  align-items: center; gap: 0.8rem; min-height: 3.5rem; }
+.cal-kit-top arrival-nav { flex: 1 1 auto; min-width: 0; }
+.cal-fallback-nav { flex: 1 1 auto; }
+.cal-fallback-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0; padding: 0; }
+.cal-fallback-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--foreground); text-decoration: none; }
+.cal-kit-top arrival-nav:defined + .cal-fallback-nav { display: none; }
+.cal-brand { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--heading); text-decoration: none;
+  font-family: var(--font-heading); letter-spacing: 0.18em; text-transform: uppercase; min-height: 2.75rem; }
 .cal-brand img { width: 28px; height: 28px; border-radius: 6px; }
-.cal-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; margin: 0; padding: 0; }
-.cal-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--foreground); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; }
-.cal-nav a:hover { color: var(--accent); }
-.cal-nav a[aria-current="page"] { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+.cal-kit-foot { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
 
-/* The old site's voice: thin capitals for the title, a sage rule to the left of the lead. */
-.cal-intro { padding-top: clamp(2rem, 7vh, 4rem); }
+/* ── The octagon over its eight colours ────────────────────────────────────────────────────────────── */
+.org-band { position: relative; display: flex; justify-content: center; padding: 1.6rem 1rem 0; }
+.org-band::before { content: ""; position: absolute; left: 0; right: 0; top: calc(1.6rem + clamp(36px, 7vw, 60px)); height: 3px;
+  background: var(--octagon); opacity: 0.75; }
+.org-mark { position: relative; width: clamp(72px, 14vw, 120px); height: auto; }
+.org-mark .frame { stroke: var(--frame); }
+.org-mark .halo { stroke: var(--halo); opacity: 0.7; }
+.org-mark .spin { transform-box: view-box; transform-origin: 150px 150px; animation: org-turn 60s linear infinite; }
+
+/* ── The old site's voice ──────────────────────────────────────────────────────────────────────────── */
+.cal-intro { text-align: center; padding-top: 1rem; }
+.cal-intro .cal-lead, .cal-intro .cal-join { margin-left: auto; margin-right: auto; }
 .cal-kicker { letter-spacing: 0.34em; color: var(--org-gold); }
-:root[data-theme="light"] .cal-kicker { color: var(--accent); }
-.cal-lead { border-left: 2px solid var(--org-sage); padding: 0.6rem 1rem; background: color-mix(in srgb, var(--heading) 4%, transparent); font-weight: 300; }
-.cal h2, .cal h3 { text-transform: uppercase; letter-spacing: 0.16em; font-weight: 400; font-size: 1.05rem; }
-.cal h4 { font-family: var(--font-body); font-weight: 600; }
-.cal-day { color: var(--org-sage); font-size: 0.92rem; }
-:root[data-theme="light"] .cal-day { color: var(--accent); }
+.cal-lead { border-left: 2px solid var(--org-sage); padding: 0.6rem 1rem; text-align: left;
+  background: color-mix(in srgb, var(--heading) 4%, transparent); font-weight: 300; }
+.cal h2, .cal h3 { text-transform: uppercase; letter-spacing: 0.16em; font-weight: 400; font-size: 1.02rem; }
+.cal h4 { font-family: var(--font-body, system-ui, sans-serif); font-weight: 600; text-transform: none; letter-spacing: 0; }
+.cal-day { color: var(--org-sage); }
 .cal-item { border-left: 2px solid var(--org-sage); }
+:root[data-theme="prism"] .cal-kicker, :root[data-theme="stone"] .cal-kicker,
+:root[data-theme="prism"] .cal-day, :root[data-theme="stone"] .cal-day { color: var(--accent); }
+
+/* Still, when asked: by the system or by the kit's motion control. */
+@media (prefers-reduced-motion: reduce) { .org-tile-home img, .org-mark .spin { animation: none; } }
+:root[data-motion="still"] .org-tile-home img, :root[data-motion="still"] .org-mark .spin { animation: none; }
