@@ -9,7 +9,7 @@ id_domain = "octagon-religious-research-group-org.github.io"
 storage_prefix = "org-calendar-"
 language = "en"
 theme_key = ""
-join_note = "How to join each one is on <a href=\"https://orgspirituality.org/community\">orgspirituality.org/community</a>, or on the partner's own page. This calendar copies the times and the words, never the way in."
+join_note = "How to join each one is on <a href=\"https://orgspirituality.org/community\">orgspirituality.org/community</a>, or on the partner's own page. Where a meeting is open to the public and ORG's own page publishes its link, Join is beside it here too, with the page it was read on."
 
 [site]
 # How this calendar wears ORG's site: the porch's arrival kit, from the porch's own address (README.md).
@@ -24,7 +24,9 @@ past_days = 7
 future_days = 400
 
 [privacy]
-# Patterns (regular expressions) no event may carry, on top of the template's own: join links, passcodes,
+# A public meeting's own link may stand in join_url, with its source (SCHEMA.md, "The one exception"; Dec 24, 2026).
+join_links = true
+# Patterns (regular expressions) no event may carry, on top of the template's own: join links anywhere else, passcodes,
 # email addresses and phone numbers are always refused.
 forbid = []
 
