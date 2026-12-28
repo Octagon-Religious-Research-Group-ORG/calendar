@@ -109,3 +109,67 @@
 /* Still, when asked: by the system or by the kit's motion control. */
 @media (prefers-reduced-motion: reduce) { .org-tile-home img { animation: none; } }
 :root[data-motion="still"] .org-tile-home img { animation: none; }
+
+/* ── The sheet of light (Dec 25, 2026) ─────────────────────────────────────────────────────────────────
+   The ground, the perforation and the tones come from the portal (/arrival/sheet.css and org.css). Here the calendar's
+   own pieces become tabs on that sheet, and the blotter-art bar takes the light orgspirituality.org gives it. Prism
+   Light and Night Sanctuary only: Stone & Lapis, reading mode's calm page, is as it was. If the portal's files are
+   missing nothing below applies and the calendar looks as it did. */
+:root[data-theme="prism"], :root[data-theme="night"] {
+  --cal-radius: 0px;
+  --slit-x: repeating-linear-gradient(to right, var(--slit) 0 14px, transparent 14px 18px);
+  --slit-y: repeating-linear-gradient(to bottom, var(--slit) 0 14px, transparent 14px 18px);
+}
+:root:is([data-theme="prism"], [data-theme="night"]) :is(.cal-board, .cal-subscribe, .cal-item, .cal-neighbour, .cal-facts) {
+  --hue: var(--w1, transparent);
+  border: 0;
+  background:
+    var(--slit-x) 0 0 / 100% 1px no-repeat, var(--slit-x) 0 100% / 100% 1px no-repeat,
+    var(--slit-y) 0 0 / 1px 100% no-repeat, var(--slit-y) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(140deg, color-mix(in srgb, var(--hue) var(--sheet-wash, 0%), transparent), transparent 62%),
+    var(--sheet-tab, var(--surface));
+}
+/* The board is the plain sheet; the gatherings on it take the eight colours in turn, joined at their tears. */
+:root:is([data-theme="prism"], [data-theme="night"]) :is(.cal-board, .cal-subscribe) { --hue: transparent; }
+:root:is([data-theme="prism"], [data-theme="night"]) .cal-items { gap: 0; }
+:root:is([data-theme="prism"], [data-theme="night"]) .cal-item + .cal-item { margin-top: -1px; }
+:root[data-theme] :is(.cal-neighbour-list > li:nth-child(2) > a, .cal-day:nth-of-type(8n + 2) + .cal-items > .cal-item) { --hue: var(--w2); }
+:root[data-theme] :is(.cal-neighbour-list > li:nth-child(3) > a, .cal-day:nth-of-type(8n + 3) + .cal-items > .cal-item) { --hue: var(--w3); }
+:root[data-theme] .cal-day:nth-of-type(8n + 4) + .cal-items > .cal-item { --hue: var(--w4); }
+:root[data-theme] .cal-day:nth-of-type(8n + 5) + .cal-items > .cal-item { --hue: var(--w5); }
+:root[data-theme] .cal-day:nth-of-type(8n + 6) + .cal-items > .cal-item { --hue: var(--w6); }
+:root[data-theme] .cal-day:nth-of-type(8n + 7) + .cal-items > .cal-item { --hue: var(--w7); }
+:root[data-theme] .cal-day:nth-of-type(8n + 8) + .cal-items > .cal-item { --hue: var(--w8); }
+:root:is([data-theme="prism"], [data-theme="night"]) .cal-cell { border-radius: 0; }
+:root[data-theme="prism"] :is(.cal-cell, .cal-find-input) { background: var(--surface); }
+:root[data-theme="prism"] .cal-pad { background: transparent; }
+:root[data-theme="prism"] .cal-lead { border-left-color: var(--accent); background: var(--sheet-tab); }
+
+/* The blotter-art bar in light: the art at the strength the site gives it, each name on a strip of paper. */
+:root[data-theme="prism"] .org-blotter { background: rgba(243, 239, 252, 0.62); }
+:root[data-theme="prism"] .org-tile a { background: var(--surface); color: var(--heading); }
+:root[data-theme="prism"] .org-tile img { opacity: 0.72; }
+:root[data-theme="prism"] .org-tile a:is(:hover, :focus-visible) img, :root[data-theme="prism"] .org-tile-home img { opacity: 1; }
+:root[data-theme="prism"] .org-tile a:focus-visible { outline-color: var(--accent); }
+:root[data-theme="prism"] .org-tile span { padding: 0.35rem 0; background: rgba(248, 245, 253, 0.92); color: var(--heading); }
+:root[data-theme="prism"] .org-sheet::before {
+  background:
+    linear-gradient(rgba(42, 31, 82, 0.6), rgba(42, 31, 82, 0.6)) right / 2px 100% no-repeat,
+    repeating-linear-gradient(to right, rgba(42, 31, 82, 0.6) 0 2px, transparent 2px calc(100% / 9)),
+    repeating-linear-gradient(to right, rgba(255, 255, 255, 0.55) 0 1px, transparent 1px calc(100% / 27));
+}
+:root[data-theme="prism"] .org-sheet::after {
+  background:
+    linear-gradient(rgba(42, 31, 82, 0.6), rgba(42, 31, 82, 0.6)) top / 100% 2px no-repeat,
+    linear-gradient(rgba(42, 31, 82, 0.6), rgba(42, 31, 82, 0.6)) bottom / 100% 2px no-repeat,
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 0 1px, transparent 1px calc(100% / 3));
+}
+
+/* The button between light and dark (the portal's sheet.js puts it here): at the right end, under the octagon's line. */
+.org-look-place { position: relative; z-index: 1; max-width: 68rem; height: 0; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); text-align: right; }
+.org-look-place .org-look { width: 44px; height: 44px; margin-top: -2.4rem; }
+/* ORG's name beside the mark stays on one line; on a phone the mark stands alone, as on the portal. */
+.cal-brand { flex: none; white-space: nowrap; }
+@media (max-width: 35rem) {
+  .cal-brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
