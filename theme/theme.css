@@ -46,7 +46,7 @@
   font: 700 clamp(7px, calc(1vw - 1px), 11px)/1 system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
   background: linear-gradient(to top, rgba(11, 13, 18, 0.72), transparent); }
 .org-tile-home img { opacity: 0.95; animation: org-turn 28s linear infinite; }
-.org-tile-home span { color: var(--org-gold); }
+.org-tile-home span { color: var(--org-gold); padding-top: 0.4rem; background: rgba(11, 13, 18, 0.84); } /* a strip of its own: the picture turns behind it */
 /* The perforations: tear lines between the squares and round the sheet, and three small tabs across each square. */
 .org-sheet::before, .org-sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .org-sheet::before {
