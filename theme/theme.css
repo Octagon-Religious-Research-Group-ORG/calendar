@@ -42,11 +42,11 @@
 .org-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; transition: opacity 0.3s; }
 .org-tile a:hover img, .org-tile a:focus-visible img { opacity: 0.85; }
 .org-tile a:focus-visible { outline: 3px solid var(--org-gold); outline-offset: -3px; }
-.org-tile span { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0.9rem 0 0.4rem; text-align: center;
+.org-tile span { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0.4rem 0; text-align: center;
   font: 700 clamp(7px, calc(1vw - 1px), 11px)/1 system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
-  background: linear-gradient(to top, rgba(11, 13, 18, 0.72), transparent); }
+  background: rgba(11, 13, 18, 0.84); } /* a strip of its own: on the picture itself a name fell to 2.4 */
 .org-tile-home img { opacity: 0.95; animation: org-turn 28s linear infinite; }
-.org-tile-home span { color: var(--org-gold); padding-top: 0.4rem; background: rgba(11, 13, 18, 0.84); } /* a strip of its own: the picture turns behind it */
+.org-tile-home span { color: var(--org-gold); }
 /* The perforations: tear lines between the squares and round the sheet, and three small tabs across each square. */
 .org-sheet::before, .org-sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .org-sheet::before {
