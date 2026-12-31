@@ -1,1 +1,34 @@
+<link rel="stylesheet" href="{{base}}theme/subscriptions.css">
 <div class="cal-kit-foot"><arrival-footer></arrival-footer></div>
+<p class="cal-sub-open-wrap"><a class="cal-btn cal-btn-main cal-sub-open" href="#cal-sub-feeds">Follow ORG's calendars</a></p>
+<dialog class="cal-subs" id="cal-sub-feeds" aria-labelledby="cal-subs-h">
+<div class="cal-subs-in">
+<h2 id="cal-subs-h">Follow ORG's calendars</h2>
+<p>Choose a public calendar to follow. Subscribe rather than import a snapshot. These initial Google copies and the website feed are not yet automatically reconciled with the keeper's source.</p>
+<section class="cal-subs-feed">
+<h3>ORG website calendar</h3>
+<label for="cal-subs-site-addr">Apple, Outlook or any calendar app</label>
+<input id="cal-subs-site-addr" class="cal-subs-addr" readonly value="https://octagon-religious-research-group-org.github.io/calendar/calendar.ics">
+<p class="cal-subs-actions"><button type="button" class="cal-btn" data-sub-copy="https://octagon-religious-research-group-org.github.io/calendar/calendar.ics" data-sub-copy-target="cal-subs-site-addr">Copy iCal</button><a class="cal-btn" href="webcal://octagon-religious-research-group-org.github.io/calendar/calendar.ics">Open in Apple Calendar</a></p>
+</section>
+<section class="cal-subs-feed">
+<h3>ORG - Public, on Google</h3>
+<p>ORG's own public gatherings.</p>
+<a class="cal-btn" href="https://calendar.google.com/calendar/render?cid=8c3eac0a582a1a9903da4f07cc0827e802a0abc137485d147a2ce6f3f39cb491%40group.calendar.google.com">Add to Google Calendar</a>
+<label for="cal-subs-pub-addr">Public iCal address</label>
+<input id="cal-subs-pub-addr" class="cal-subs-addr" readonly value="https://calendar.google.com/calendar/ical/8c3eac0a582a1a9903da4f07cc0827e802a0abc137485d147a2ce6f3f39cb491%40group.calendar.google.com/public/basic.ics">
+<p class="cal-subs-actions"><button type="button" class="cal-btn" data-sub-copy="https://calendar.google.com/calendar/ical/8c3eac0a582a1a9903da4f07cc0827e802a0abc137485d147a2ce6f3f39cb491%40group.calendar.google.com/public/basic.ics" data-sub-copy-target="cal-subs-pub-addr">Copy iCal</button><a class="cal-btn" href="webcal://calendar.google.com/calendar/ical/8c3eac0a582a1a9903da4f07cc0827e802a0abc137485d147a2ce6f3f39cb491%40group.calendar.google.com/public/basic.ics">Open in Apple Calendar</a></p>
+</section>
+<section class="cal-subs-feed">
+<h3>ORG - Associates, on Google</h3>
+<p>Public-safe partner listings, including PIR's FOTS. Registration stays with each community; restricted meeting rooms are not included.</p>
+<a class="cal-btn" href="https://calendar.google.com/calendar/render?cid=2358274ea9cdc6679e28169a4db1c9e1b5fc5cd7a5b0706a723306d628d9bb96%40group.calendar.google.com">Add to Google Calendar</a>
+<label for="cal-subs-assoc-addr">Public iCal address</label>
+<input id="cal-subs-assoc-addr" class="cal-subs-addr" readonly value="https://calendar.google.com/calendar/ical/2358274ea9cdc6679e28169a4db1c9e1b5fc5cd7a5b0706a723306d628d9bb96%40group.calendar.google.com/public/basic.ics">
+<p class="cal-subs-actions"><button type="button" class="cal-btn" data-sub-copy="https://calendar.google.com/calendar/ical/2358274ea9cdc6679e28169a4db1c9e1b5fc5cd7a5b0706a723306d628d9bb96%40group.calendar.google.com/public/basic.ics" data-sub-copy-target="cal-subs-assoc-addr">Copy iCal</button><a class="cal-btn" href="webcal://calendar.google.com/calendar/ical/2358274ea9cdc6679e28169a4db1c9e1b5fc5cd7a5b0706a723306d628d9bb96%40group.calendar.google.com/public/basic.ics">Open in Apple Calendar</a></p>
+</section>
+<details><summary>Steps for Apple, Google and Outlook</summary><ol><li>Apple Calendar on Mac: File, New Calendar Subscription, then paste the address. On iPhone or iPad use Open in Apple Calendar.</li><li>Google Calendar on a computer: use Add to Google Calendar, or Other calendars, Add, From URL.</li><li>Outlook: Add calendar, Subscribe from web, then paste the address.</li></ol><p>Refresh speed depends on your calendar app. Avoid subscribing to overlapping feeds if you do not want duplicate listings.</p></details>
+<p class="cal-subs-note">Private gatherings have no subscription address here. The keeper shares access only with approved people.</p>
+<p class="cal-subs-close"><button type="button" class="cal-btn" data-sub-close>Close</button></p>
+</div></dialog>
+<script src="{{base}}theme/subscriptions.js" defer></script>

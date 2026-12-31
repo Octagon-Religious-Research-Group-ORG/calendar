@@ -1,0 +1,16 @@
+.cal-sub-open-wrap { max-width:68rem; margin:0 auto; padding:0 1rem 1.5rem; text-align:center; }
+.cal-subs { border:1px solid var(--border); border-radius:var(--cal-radius,10px); background:var(--surface); color:var(--foreground); padding:0; max-width:44rem; width:calc(100vw - 2rem); }
+.cal-subs::backdrop { background:rgba(0,0,0,.6); }
+.cal-subs-in { padding:clamp(1rem,3vw,1.75rem); display:grid; gap:1rem; max-height:85vh; overflow:auto; }
+.cal-subs h2,.cal-subs h3,.cal-subs p { margin:0; }
+.cal-subs h2 { font-size:1.35rem; }
+.cal-subs h3 { font-size:1.02rem; }
+.cal-subs-feed { border:1px solid var(--border); border-radius:var(--cal-radius,12px); padding:.9rem; display:grid; gap:.5rem; }
+.cal-subs-addr { box-sizing:border-box; width:100%; font:.88rem ui-monospace,SFMono-Regular,Menlo,monospace; padding:.5rem; color:var(--foreground); background:var(--background); border:1px solid var(--border); border-radius:8px; }
+.cal-subs-actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.cal-subs summary { cursor:pointer; font-weight:600; min-height:2rem; }
+.cal-subs li { margin-bottom:.5rem; }
+.cal-subs-note { color:var(--muted); font-size:.92rem; }
+.cal-subs-close { text-align:right; }
+.cal-subs:target { display:block; position:static; margin:0 auto 1.5rem; }
+.cal-subs[open] { position:fixed; margin:auto; }
